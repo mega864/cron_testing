@@ -1,19 +1,22 @@
 name: Test Cron Hello
 
 on:
+  # Schedule to run every minute
   schedule:
-    - cron: '*/2 * * * *'
-  workflow_dispatch:
+    - cron: '* * * * *'  # Runs every 1 minute
 
 jobs:
   hello-job:
     runs-on: ubuntu-latest
 
     steps:
+      # Checkout your repository code
       - uses: actions/checkout@v4
 
+      # Setup Python
       - uses: actions/setup-python@v5
         with:
           python-version: '3.10'
 
+      # Run your Python script
       - run: python test.py
